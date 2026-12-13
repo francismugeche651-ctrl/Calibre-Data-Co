@@ -1,58 +1,48 @@
 export const howWeWork = {
   hero: {
     eyebrow: 'How we work',
-    title: 'Measurement first. Then everything else.',
-    body: 'Three clear steps, each with a defined output. You can start with an audit and stop there, or continue to setup and ongoing oversight.',
+    title: 'Check. Foundation. Scale.',
+    body: 'The same three steps at every stage of a business, from your first sale to your tenth location. Each step has a clear output, and you can stop after any of them.',
   },
-  // Timelines are suggested defaults. Adjust them to how you actually deliver.
   steps: [
     {
       step: '01',
-      title: 'Audit',
-      timeline: 'Typically 2 weeks',
-      summary: "We find out what's broken, what's missing, and what it is costing you.",
-      points: [
-        'Kick-off call to understand your business, goals and current setup',
-        'Review of tracking, analytics, ad platforms and store or CRM data',
-        'Reconciliation: what platforms report vs what actually happened',
-        'Written report with a prioritised fix list, ranked by business impact',
-        'Walkthrough call to go through findings and next steps',
+      title: 'Check',
+      summary: 'We look at what you have today and find what is missing, broken or costing you money.',
+      byPath: [
+        { path: 'Start', text: 'Test your idea and see whether people will pay (Starter Kit, Start Workshop).' },
+        { path: 'Go Digital', text: 'A free digital check of how you sell and what you can see today.' },
+        { path: 'Scale', text: 'A Profit Audit: ad platform numbers compared with real orders and costs.' },
       ],
-      output: 'A clear report you own, whether or not you continue with us.',
+      output: 'A clear picture of where you stand and the first thing to fix, whether or not you continue with us.',
     },
     {
       step: '02',
-      title: 'Setup',
-      timeline: 'Typically 3–6 weeks',
-      summary: 'We fix the foundations so your numbers are reliable, and platforms learn from real outcomes.',
-      points: [
-        'Tag Manager, GA4 and conversion tracking cleaned up or rebuilt',
-        'Server-side or offline conversion signals where they add value',
-        'CRM or store data connected to marketing data',
-        'Consent Mode v2 and cookie banner',
-        'One dashboard with the metrics that matter for your model',
-        'Testing, documentation and handover',
+      title: 'Foundation',
+      summary: 'We set up the tools, tracking and numbers your business needs at its stage, and write down how they work.',
+      byPath: [
+        { path: 'Start', text: 'Starter Setup: a simple sales record and tracking for your first customers.' },
+        { path: 'Go Digital', text: 'Digital Foundations Package: get online with simple tracking of visits, enquiries and sales.' },
+        { path: 'Scale', text: 'Tracking and Data Setup: clean tracking so ad platforms and reports use real sales.' },
       ],
-      output: "Tracking you can trust, documented so it doesn't depend on any one person.",
+      output: 'Tools and tracking you can trust, documented so they do not depend on any one person.',
     },
     {
       step: '03',
-      title: 'Oversight',
-      timeline: 'Monthly, ongoing',
-      summary: 'We keep the numbers honest and turn them into budget decisions, every month.',
-      points: [
-        'Monitoring and QA so tracking stays accurate as things change',
-        'Monthly performance review against profit and cost per customer',
-        'Budget and test recommendations by channel and campaign',
-        'Independent oversight of your agency or in-house team',
+      title: 'Scale',
+      summary: 'You grow on evidence: money and effort go where the numbers show it pays.',
+      byPath: [
+        { path: 'Start', text: 'When you are ready to sell more, move to Go Digital.' },
+        { path: 'Go Digital', text: 'When you are ready to run ads, move to Scale.' },
+        { path: 'Scale', text: 'Scale Sprint to change how you spend, then an Oversight Retainer to keep the numbers honest.' },
       ],
-      output: 'A monthly decision, not a monthly report: where to spend next, and why.',
+      output: 'A decision, not a report: where to spend next, and why.',
     },
   ],
   provide: {
     title: 'What we need from you',
     items: [
-      'Access to your ad accounts, analytics and Tag Manager (read access is enough for the audit)',
+      'Access to the accounts we need, such as ad accounts, analytics and Tag Manager (read access is enough for a check)',
       'Access to, or an export from, your store or CRM for the review period',
       'One point of contact in marketing, and one in sales for lead-gen businesses',
       'About an hour for a kick-off call, and short check-ins as we go',

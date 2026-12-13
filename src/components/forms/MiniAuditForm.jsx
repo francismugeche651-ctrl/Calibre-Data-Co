@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { CircleCheck, LoaderCircle, Lock } from 'lucide-react'
 import { Field, inputProps, textareaProps } from './Field'
+import HiddenFields, { hiddenValues } from './HiddenFields'
 import Button from '../ui/Button'
 import { BookCallButton } from '../ui/CtaButtons'
 import { businessTypes, adSpendRanges } from '../../content/forms'
@@ -10,6 +11,7 @@ import { submitForm } from '../../lib/forms'
 import { uid } from '../../lib/storage'
 import { site, whatsappHref } from '../../config/site'
 
+const PATH = 'scale'
 const FREE_EMAIL = /@(gmail|yahoo|hotmail|outlook|live|icloud|aol|proton|protonmail|ymail)\./i
 const empty = { name: '', email: '', website: '', business_type: '', ad_spend: '', question: '' }
 
@@ -48,7 +50,7 @@ export default function MiniAuditForm() {
     if (errors[name]) setErrors((er) => ({ ...er, [name]: undefined }))
   }
   const onFocus = () => {
-    if (!started.current) { started.current = true; trackEvent('form_start', { form_id: 'mini_audit' }) }
+    if (!started.current) { started.current = true; trackEvent('form_start', { form_id: 'mini_audit', path: PATH }) }
   }
 
   const onSubmit = async (e) => {
@@ -70,12 +72,14 @@ export default function MiniAuditForm() {
       ...values,
       website: normaliseUrl(values.website),
       ...getAttribution(),
+      ...hiddenValues(PATH),
       page_path: window.location.pathname,
       submission_id: submissionId,
     }
     try {
       await submitForm('mini-audit', payload)
-      trackConversion('mini_audit_submitted', submissionId, {
+      trackConversion('mini_audit_requested', submissionId, {
+        path: PATH,
         form_id: 'mini_audit',
         business_type: values.business_type,
         ad_spend_range: values.ad_spend,
@@ -93,10 +97,10 @@ export default function MiniAuditForm() {
         <CircleCheck className="h-10 w-10 text-signal-500" aria-hidden="true" />
         <h2 className="mt-4 text-2xl font-semibold text-ink-900">Request received. Thank you.</h2>
         <p className="mt-2 leading-relaxed text-ink-600">
-          We&rsquo;ll review your site and send a personalised 5-minute video to <strong className="text-ink-900">{values.email || 'your inbox'}</strong> within 3 business days.
+          We&rsquo;ll review what you sent and send a personalised 5-minute video to <strong className="text-ink-900">{values.email || 'your inbox'}</strong> within 3 business days.
         </p>
         <p className="mt-4 leading-relaxed text-ink-600">Want to talk sooner? Book a discovery call and we&rsquo;ll go through it together.</p>
-        <BookCallButton location="mini_audit_success" className="mt-6" />
+        <BookCallButton location="mini_audit_success" path="scale" className="mt-6" />
       </div>
     )
   }
@@ -105,6 +109,7 @@ export default function MiniAuditForm() {
     <form ref={formRef} onSubmit={onSubmit} onFocus={onFocus} noValidate className="rounded-2xl border border-line bg-white p-6 sm:p-8" name="mini-audit">
       {/* Honeypot: hidden from people, catches bots */}
       <p className="hidden" aria-hidden="true"><label>Leave empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
+      <HiddenFields path={PATH} />
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="name" label="Name" required error={errors.name}>
@@ -135,7 +140,7 @@ export default function MiniAuditForm() {
         </Field>
         <div className="sm:col-span-2">
           <Field id="question" label="What's your main question?" required error={errors.question} hint="One or two sentences is plenty">
-            <textarea {...textareaProps('question', errors.question)} value={values.question} onChange={onChange} rows={4} placeholder="e.g. Meta says our ROAS is 4x but revenue hasn't moved. Which number is right?" />
+            <textarea {...textareaProps('question', errors.question)} value={values.question} onChange={onChange} rows={4} placeholder="e.g. Meta says our ROAS is 4x but sales haven't moved. Which number is right?" />
           </Field>
         </div>
       </div>

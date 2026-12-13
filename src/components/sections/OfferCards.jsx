@@ -2,18 +2,32 @@ import { useState } from 'react'
 import { Check, ChevronDown, Clock, Tag } from 'lucide-react'
 import { BookCallButton } from '../ui/CtaButtons'
 import Reveal from '../ui/Reveal'
+import { useCurrency } from '../pricing/CurrencyContext'
+import { getOffer, tierPrice, unitText } from '../../lib/pricing'
 
 // Detailed service cards: problem, deliverables, value, ideal client.
 function Offer({ offer, location, defaultOpen }) {
   const [open, setOpen] = useState(defaultOpen)
+  const { currency } = useCurrency()
+  const priced = getOffer(offer.priceId)
   return (
     <Reveal as="article" id={offer.id} className="scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-white">
       <div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-wider text-ink-400">
-          <span className="text-signal-600">Step {offer.step}</span>
+          <span className="text-signal-600">{offer.step}</span>
           <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />{offer.timeline}</span>
-          <span className="inline-flex items-center gap-1.5"><Tag className="h-3.5 w-3.5" />{offer.price}</span>
         </div>
+        <ul className="mt-3 flex flex-wrap gap-2" aria-label="Proposed prices">
+          {priced.tiers.map((t) => (
+            <li key={t.label || 'single'} className="inline-flex items-center gap-2 rounded-lg bg-paper px-3 py-1.5 text-sm text-ink-800">
+              <Tag className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
+              <span className="font-mono font-medium">{tierPrice(t, currency)}</span>
+              {unitText(priced) && <span className="text-ink-500">{unitText(priced)}</span>}
+              {t.label && <span className="text-ink-500">· {t.label}</span>}
+            </li>
+          ))}
+          <li className="inline-flex items-center rounded-full bg-caution-100 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-caution-500">Proposed</li>
+        </ul>
         <h3 className="mt-4 text-2xl font-semibold text-ink-900">{offer.name}</h3>
         <p className="mt-2 text-lg leading-relaxed text-ink-600">{offer.summary}</p>
 
@@ -49,7 +63,7 @@ function Offer({ offer, location, defaultOpen }) {
       </div>
       <div className="flex flex-col gap-4 border-t border-line bg-paper/60 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p className="text-sm text-ink-600"><span className="font-medium text-ink-900">Ideal for:</span> {offer.idealFor}</p>
-        <BookCallButton location={`${location}_${offer.id}`} size="sm" label="Discuss this" variant="dark" className="shrink-0" />
+        <BookCallButton location={`${location}_${offer.id}`} path="scale" size="sm" label="Discuss this" variant="dark" className="shrink-0" />
       </div>
     </Reveal>
   )

@@ -1,56 +1,80 @@
 /**
  * PAGE TITLES & META DESCRIPTIONS
  * -------------------------------------------------------------------------
- * One focus phrase per page (see website plan). Used by the app at runtime
- * AND by scripts/postbuild.mjs to write static HTML for each page, so that
- * LinkedIn/Google link previews show the right title and description.
+ * One focus phrase per page. Used by the app at runtime AND by
+ * scripts/postbuild.mjs to write static HTML for each page, so that
+ * link previews (WhatsApp, LinkedIn, Google) show the right title and description.
  * Plain JavaScript only in this file (it is also read by Node at build time).
  */
 export const seo = {
   '/': {
-    title: 'Calibre Data Co | Measurement-led growth for e-commerce and lead-gen brands',
+    title: 'Calibre Data Co | Start, grow and scale your business with technology',
     description:
-      'Know which ads actually make you money. Calibre Data Co fixes your tracking, connects your ads to real revenue, and shows you where your next budget should go.',
+      'Calibre Data Co helps you set up the tools, tracking and numbers your business needs at every stage, from your first sale to your tenth location. Kenya and Africa first.',
   },
-  '/ecommerce': {
-    title: 'Shopify & E-commerce Tracking Audit | Calibre Data Co',
+  '/start': {
+    title: 'Starting a Business in Kenya: Free Starter Kit | Calibre Data Co',
     description:
-      'Platform ROAS says one thing, your bank says another. We audit and fix e-commerce tracking, then report MER, new-customer CAC and contribution margin you can trust.',
+      'Test your business idea and track your first sales with simple tools. Get the free Starter Kit, or join the Start Workshop.',
   },
-  '/lead-generation': {
-    title: 'Lead Generation Tracking & Closed-Loop Measurement | Calibre Data Co',
+  '/go-digital': {
+    title: 'Take Your Business Online: Free Digital Check | Calibre Data Co',
     description:
-      'Stop paying for leads that never buy. We connect your ads to your CRM so you see cost per customer and lead quality, not just cost per lead.',
+      'Selling on WhatsApp, Instagram or from a shop? Get online, set up simple tracking and find out what works. Start with a free digital check.',
+  },
+  '/scale': {
+    title: 'Scale Your Business: Ads, Tracking and Profit | Calibre Data Co',
+    description:
+      'Already running ads? Find out which ones make money and where your next budget should go. Online stores and lead-generation businesses.',
+  },
+  '/scale/ecommerce': {
+    title: 'Online Store Tracking and Profit Audit | Calibre Data Co',
+    description:
+      'Platform ROAS says one thing, your bank says another. We check your ad numbers against real orders, fix tracking and show where the next budget should go.',
+  },
+  '/scale/lead-generation': {
+    title: 'Lead Generation Tracking and Closed-Loop Measurement | Calibre Data Co',
+    description:
+      'Stop paying for leads that never buy. We connect your ads to your CRM so you see cost per customer, not just cost per lead.',
   },
   '/how-we-work': {
-    title: 'How We Work: Audit, Setup, Oversight | Calibre Data Co',
+    title: 'How We Work: Check, Foundation, Scale | Calibre Data Co',
     description:
-      'A measurement-first process in three steps: audit, setup and ongoing oversight. Timelines, what we need from you, and how we work alongside your agency.',
-  },
-  '/about': {
-    title: 'About Calibre Data Co | Measurement-first marketing consultancy',
-    description:
-      'Why we put measurement before media spend, the standards we work to, and who we work best with.',
+      'Three steps for every business stage: check what you have, build the foundation, then scale on evidence. What you get, what we need from you.',
   },
   '/results': {
-    title: 'Results & Case Studies | Calibre Data Co',
+    title: 'Results | Calibre Data Co',
     description:
-      'Measurement case studies in a fixed format: client type, problem, what we did, and the numbers before and after.',
+      'Pilot results are coming soon. Every case study will show the client type, the problem, what we did and the numbers before and after.',
+  },
+  '/free-tools': {
+    title: 'Free Tools for Business Owners | Calibre Data Co',
+    description:
+      'Free resources for starting, going digital and scaling: the Starter Kit, a digital check, a mini-audit and a break-even ROAS calculator.',
+  },
+  '/about': {
+    title: 'About Calibre Data Co | Technology for entrepreneurs',
+    description:
+      'Why Calibre Data Co exists: more entrepreneurs and sustainable, profitable businesses, with technology at the core.',
   },
   '/free-mini-audit': {
-    title: 'Free Tracking Mini-Audit | Calibre Data Co',
+    title: 'Free Mini-Audit of Your Ads and Tracking | Calibre Data Co',
     description:
-      'Get a free, personalised 5-minute video review of your tracking and measurement setup within 3 business days.',
+      'Get a free, personalised review of your ad tracking and numbers within 3 business days.',
   },
-  '/book-a-call': {
-    title: 'Book a Discovery Call | Calibre Data Co',
+  '/book': {
+    title: 'Book a Call | Calibre Data Co',
     description:
-      'Book a 30-minute discovery call to talk through your tracking, attribution and growth questions. No obligation.',
+      'Book a 30-minute call to talk through where your business is and what to do next. No obligation.',
+  },
+  '/contact': {
+    title: 'Contact Calibre Data Co',
+    description: 'Message us on WhatsApp, send an email or book a call.',
   },
   '/insights': {
-    title: 'Insights on Tracking, Attribution & Measurement | Calibre Data Co',
+    title: 'Insights on Tracking, Attribution and Measurement | Calibre Data Co',
     description:
-      'Short, practical articles on e-commerce tracking, lead quality, attribution and measurement-led growth.',
+      'Short, practical articles on tracking, lead quality, attribution and making decisions on numbers you can trust.',
   },
   '/privacy': {
     title: 'Privacy Policy | Calibre Data Co',

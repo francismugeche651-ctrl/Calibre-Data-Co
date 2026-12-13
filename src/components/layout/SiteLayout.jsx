@@ -5,6 +5,8 @@ import Footer from './Footer'
 import WhatsAppButton from './WhatsAppButton'
 import ConsentBanner from './ConsentBanner'
 import { trackPageView } from '../../lib/analytics'
+import { CurrencyProvider } from '../pricing/CurrencyContext'
+import { pathFromPathname, pathFromSearch, rememberPath } from '../../lib/path'
 
 function RouteEffects() {
   const location = useLocation()
@@ -17,13 +19,16 @@ function RouteEffects() {
     window.scrollTo(0, 0)
   }, [location.pathname, location.hash])
   useEffect(() => {
+    // Remember which path the visitor is on, so events on shared pages (book, contact) carry it.
+    rememberPath(pathFromPathname(location.pathname) || pathFromSearch(location.search))
     trackPageView(location.key, location.pathname)
-  }, [location.key, location.pathname])
+  }, [location.key, location.pathname, location.search])
   return null
 }
 
 export default function SiteLayout() {
   return (
+    <CurrencyProvider>
     <div className="flex min-h-svh flex-col">
       <RouteEffects />
       <Header />
@@ -36,5 +41,6 @@ export default function SiteLayout() {
       <WhatsAppButton />
       <ConsentBanner />
     </div>
+    </CurrencyProvider>
   )
 }

@@ -1,6 +1,6 @@
 export const ecommerce = {
   hero: {
-    eyebrow: 'E-commerce · Shopify and online stores',
+    eyebrow: 'Scale · Online stores',
     title: 'Know which ads actually make your store money.',
     body: 'We check your ad platforms against your real orders, fix the tracking, and give you the numbers that matter: revenue, customers and profit, not platform ROAS.',
   },
@@ -18,13 +18,13 @@ export const ecommerce = {
   },
   offers: {
     eyebrow: 'Services',
-    title: 'Three ways we work with online stores',
+    title: 'How we work with online stores',
     items: [
       {
         id: 'ecom_audit',
-        step: '01',
-        name: 'Data & Measurement Audit',
-        price: 'From USD 1,250',
+        step: 'Check',
+        name: 'Profit Audit',
+        priceId: 'profitAudit',
         timeline: 'Typically 2 weeks',
         summary: 'Find out which of your numbers you can trust, and which are costing you money.',
         problem:
@@ -42,9 +42,9 @@ export const ecommerce = {
       },
       {
         id: 'ecom_setup',
-        step: '02',
-        name: 'Measurement Foundations Setup',
-        price: 'Quoted after audit',
+        step: 'Foundation',
+        name: 'Tracking and Data Setup',
+        priceId: 'trackingSetup',
         timeline: 'Typically 3–6 weeks',
         summary: 'Fix your tracking so platforms optimise for real purchases, and you can see real profit.',
         problem:
@@ -61,11 +61,29 @@ export const ecommerce = {
         idealFor: 'Stores that have completed an audit, or are about to scale spend and want the foundations right first.',
       },
       {
+        id: 'ecom_sprint',
+        step: 'Scale',
+        name: 'Scale Sprint',
+        priceId: 'scaleSprint',
+        timeline: 'A short, focused sprint',
+        summary: 'Act on what the audit found: move budget to what pays and test the next step.',
+        problem:
+          "Knowing which ads pay is only useful if the budget actually moves, and the next tests are planned.",
+        deliverables: [
+          'Budget changes by channel and campaign, based on profit rather than platform ROAS',
+          'A short list of tests, each with what we expect and how we will read it',
+          'Weekly check-ins while the sprint runs',
+          'A readout of what changed and what to do next',
+        ],
+        value: 'Your next budget goes where the numbers show it pays.',
+        idealFor: 'Stores with clean tracking (after a Tracking and Data Setup) that are ready to change how they spend.',
+      },
+      {
         id: 'ecom_retainer',
-        step: '03',
-        name: 'Growth Oversight Retainer',
-        price: 'Monthly, agreed on a call',
-        timeline: 'Ongoing',
+        step: 'Scale',
+        name: 'Oversight Retainer',
+        priceId: 'oversightRetainer',
+        timeline: 'Monthly, minimum 3 months',
         summary: 'An independent, measurement-first view of your growth, every month.',
         problem:
           "Tracking breaks quietly, and without someone watching the numbers against profit, budget drifts to what looks good rather than what pays.",
@@ -130,7 +148,7 @@ export const ecommerce = {
     },
     {
       q: 'What does it cost?',
-      a: 'Audits start from USD 1,250. Setup and retainer pricing depends on your stack and spend, and is agreed after a discovery call.',
+      a: 'Every price is listed above in KES and USD. They are proposed prices, and we confirm the final price with you before any work starts.',
     },
   ],
 }

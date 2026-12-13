@@ -12,7 +12,7 @@ export default function NotFound() {
         <p className="mt-4 max-w-lg text-lg text-ink-600">The link may be broken, or the page may have moved.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button to="/" variant="dark">Go to the homepage</Button>
-          <Button to="/book-a-call" variant="outline" trackId="book_call" trackLocation="404">Book a call</Button>
+          <Button to="/book" variant="outline" trackId="book_call" trackLocation="404">Book a call</Button>
         </div>
       </Container>
     </>

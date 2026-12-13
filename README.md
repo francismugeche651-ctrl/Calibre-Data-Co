@@ -1,6 +1,6 @@
 # Calibre Data Co: website
 
-Measurement-led growth for e-commerce and lead-generation brands.
+Start, grow and scale your business with technology you can measure. Three paths: Start, Go Digital, Scale.
 
 A fast, mobile-first marketing site built to turn LinkedIn visitors into **booked discovery calls** and **free mini-audit requests**, and tracked properly, so the site itself shows the method we sell.
 
@@ -126,7 +126,7 @@ Full setup guide: **[`docs/TRACKING.md`](docs/TRACKING.md)** (GTM tags, GA4 key 
 
 In short:
 - Consent Mode v2 defaults to **denied**. The cookie banner updates consent, and the footer "Cookie settings" link reopens it.
-- The site pushes clean `dataLayer` events: `virtual_page_view`, `cta_click`, `form_start`, `mini_audit_submitted`, `scheduler_view`, `discovery_call_booked`, `whatsapp_click`, `email_click`.
+- The site pushes clean `dataLayer` events: `virtual_page_view`, `cta_click`, `form_start`, `start_kit_signup`, `digital_check_booked`, `mini_audit_requested`, `call_booked`, `scheduler_view`, `whatsapp_click`, `email_click`.
 - The two conversions carry a unique `event_id` and fire **at most once per ID**, so double clicks, reloads and duplicate scheduler messages never double-count.
 
 ---
