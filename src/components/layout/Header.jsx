@@ -4,7 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { mainNav } from '../../config/navigation'
 import { Logo } from '../ui/BrandIcons'
 import { Container } from '../ui/Layout'
-import { BookCallButton, MiniAuditButton } from '../ui/CtaButtons'
+import { BookCallButton } from '../ui/CtaButtons'
 import { ctas } from '../../content/shared'
 
 export default function Header() {
@@ -33,15 +33,15 @@ export default function Header() {
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link to="/" aria-label="Calibre Data Co home" className="shrink-0"><Logo /></Link>
 
-        <nav aria-label="Main" className="hidden items-center lg:flex">
+        <nav aria-label="Main" className="hidden items-center xl:flex">
           {mainNav.map((item) => <NavLink key={item.to} to={item.to} className={linkCls}>{item.label}</NavLink>)}
         </nav>
 
         <div className="flex items-center gap-2">
-          <BookCallButton location="header" size="sm" label={ctas.primary.short} className="!gap-1.5" />
+          <BookCallButton location="header" size="sm" label={ctas.primary.short} className="!gap-1.5 whitespace-nowrap !px-3" />
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ink-900/15 text-ink-900 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ink-900/15 text-ink-900 xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -53,7 +53,7 @@ export default function Header() {
       </Container>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-paper lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-paper xl:hidden">
           <Container className="py-6">
             <nav aria-label="Mobile" className="flex flex-col">
               <NavLink to="/" end className="border-b border-line py-4 text-lg text-ink-900">Home</NavLink>
@@ -65,7 +65,6 @@ export default function Header() {
             </nav>
             <div className="mt-8 flex flex-col gap-3">
               <BookCallButton location="mobile_menu" size="lg" />
-              <MiniAuditButton location="mobile_menu" size="lg" />
             </div>
           </Container>
         </div>

@@ -5,6 +5,31 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Old URLs → new URLs (permanent). Must stay above the single-page-app fallback.
+[[redirects]]
+  from = "/ecommerce"
+  to = "/scale/ecommerce"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lead-gen"
+  to = "/scale/lead-generation"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lead-generation"
+  to = "/scale/lead-generation"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/book-a-call"
+  to = "/book"
+  status = 301
+  force = true
+
 # Single-page-app fallback. Pre-rendered page shells (dist/<page>/index.html)
 # are served first; anything else falls back to the app, which shows the 404 page.
 [[redirects]]

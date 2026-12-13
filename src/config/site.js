@@ -9,13 +9,13 @@ const env = import.meta.env
 
 export const site = {
   name: 'Calibre Data Co',
-  tagline: 'Measurement-led growth for e-commerce and lead-generation brands.',
+  tagline: 'Start with clarity. Grow on evidence. Scale with technology.',
   url: (env.VITE_SITE_URL || 'https://www.example.com').replace(/\/$/, ''),
 
   contact: {
     email: env.VITE_CONTACT_EMAIL || '',
     whatsappNumber: (env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, ''),
-    whatsappMessage: "Hi Calibre Data Co, I'd like to ask about tracking and measurement for my business.",
+    whatsappMessage: "Hi Calibre Data Co, I'd like to ask about starting, growing or scaling my business with technology.",
     linkedinCompany: env.VITE_LINKEDIN_COMPANY_URL || '',
     linkedinFounder: env.VITE_LINKEDIN_FOUNDER_URL || '',
     location: '[PLACEHOLDER: City, Country]',
@@ -28,8 +28,12 @@ export const site = {
     photo: '',
   },
 
-  pricing: {
-    auditsFrom: 'USD 1,250',
+  // Prices live in src/config/pricing.json (single source for every page).
+
+  // The free Starter Kit file. Leave empty until the file exists: the form
+  // then promises to email it instead of showing a download link.
+  starterKit: {
+    url: env.VITE_STARTER_KIT_URL || '',
   },
 
   scheduler: {

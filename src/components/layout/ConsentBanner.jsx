@@ -7,7 +7,7 @@ import Button from '../ui/Button'
 export default function ConsentBanner() {
   const [visible, setVisible] = useState(false)
   const [custom, setCustom] = useState(false)
-  const [prefs, setPrefs] = useState({ analytics: true, marketing: false })
+  const [prefs, setPrefs] = useState({ analytics: false, marketing: false })
 
   useEffect(() => {
     const existing = getConsent()
@@ -27,7 +27,7 @@ export default function ConsentBanner() {
       <div className="rounded-xl border border-line bg-white p-5 shadow-[0_20px_50px_-12px_rgb(13_22_38/0.35)]">
         <p className="text-sm font-semibold text-ink-900">We measure what we do, too.</p>
         <p className="mt-1.5 text-sm leading-relaxed text-ink-600">
-          With your permission we use analytics cookies to understand how the site is used, and marketing cookies to measure LinkedIn campaigns. <Link to="/privacy" className="underline underline-offset-2">Privacy policy</Link>
+          With your permission we use analytics cookies to understand how the site is used, and marketing cookies to measure our ad campaigns. Both are off unless you choose them. <Link to="/privacy" className="underline underline-offset-2">Privacy policy</Link>
         </p>
 
         {custom && (
@@ -42,7 +42,7 @@ export default function ConsentBanner() {
             </label>
             <label className="flex cursor-pointer items-start gap-3 text-sm text-ink-600">
               <input type="checkbox" checked={prefs.marketing} onChange={(e) => setPrefs((p) => ({ ...p, marketing: e.target.checked }))} className="mt-0.5 h-4 w-4 accent-signal-600" />
-              <span><span className="text-ink-900">Marketing</span>: LinkedIn Insight Tag, to measure ad campaigns.</span>
+              <span><span className="text-ink-900">Marketing</span>: ad measurement tags (for example LinkedIn), to measure campaigns.</span>
             </label>
           </div>
         )}

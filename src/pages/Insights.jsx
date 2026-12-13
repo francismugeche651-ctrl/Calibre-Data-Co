@@ -18,9 +18,8 @@ export default function Insights() {
       <PageHero
         eyebrow="Insights"
         title="Short, practical notes on measurement."
-        body="Tracking, attribution and lead quality explained in plain business language. Most started life as LinkedIn posts."
+        body="Tracking, attribution and lead quality explained in plain business language."
         location="insights_hero"
-        ctas={false}
       />
       <Section>
         <Container>
@@ -40,7 +39,7 @@ export default function Insights() {
           </div>
         </Container>
       </Section>
-      <FinalCta location="insights_final" />
+      <FinalCta path="general" location="insights_final" />
     </>
   )
 }

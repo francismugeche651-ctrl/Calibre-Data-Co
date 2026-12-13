@@ -11,7 +11,8 @@ import AgencyNote from '../components/sections/AgencyNote'
 import FinalCta from '../components/sections/FinalCta'
 import ClosedLoopDiagram from '../components/diagrams/ClosedLoopDiagram'
 import { leadgen } from '../content/leadgen'
-import { pricingNote } from '../content/shared'
+import { pricing } from '../lib/pricing'
+import CurrencyToggle from '../components/pricing/CurrencyToggle'
 
 function FunnelVisual() {
   // Illustrative only: shows why cost per lead and cost per customer differ.
@@ -49,8 +50,8 @@ export default function LeadGeneration() {
   const { hero, symptoms, segments, offers, loop, faqs } = leadgen
   return (
     <>
-      <PageSeo path="/lead-generation" />
-      <PageHero {...hero} location="leadgen_hero" aside={<FunnelVisual />} />
+      <PageSeo path="/scale/lead-generation" />
+      <PageHero {...hero} location="leadgen_hero" cta="scale" aside={<FunnelVisual />} />
 
       <Symptoms {...symptoms} index="01" />
 
@@ -72,7 +73,11 @@ export default function LeadGeneration() {
 
       <Section tone="alt" id="services">
         <Container>
-          <SectionHeading eyebrow={offers.eyebrow} index="03" title={offers.title} intro={pricingNote} />
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading eyebrow={offers.eyebrow} index="03" title={offers.title} intro="Check first, then build the foundation, then scale. Prices are proposed and shown in your choice of currency." />
+            <CurrencyToggle className="self-start sm:self-end" />
+          </div>
+          <p className="mt-4 rounded-xl border border-signal-200 bg-signal-100 p-4 text-[15px] leading-relaxed text-ink-800"><strong>Credit rule.</strong> {pricing.creditRule.text}</p>
           <div className="mt-12"><OfferCards offers={offers.items} location="leadgen_offer" /></div>
           <div className="mt-5"><AgencyNote /></div>
         </Container>
@@ -93,7 +98,7 @@ export default function LeadGeneration() {
       </Section>
 
       <Faq items={faqs} index="06" />
-      <FinalCta location="leadgen_final" title="Stop paying for leads that never buy." />
+      <FinalCta path="scale" location="leadgen_final" title="Stop paying for leads that never buy." />
     </>
   )
 }

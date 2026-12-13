@@ -9,7 +9,7 @@
  *   { h2: 'Sub-heading' }
  *   { ul: ['Bullet', 'Bullet'] }
  *   { quote: 'Pull quote' }
- * `related` sends readers to the matching service page ('/ecommerce' or '/lead-generation').
+ * `related` sends readers to the matching service page ('/scale/ecommerce' or '/scale/lead-generation').
  * Plain JavaScript only (this file is also read at build time for SEO).
  */
 export const articles = [
@@ -21,7 +21,7 @@ export const articles = [
     date: '2026-11-01',
     readingTime: '4 min read',
     category: 'E-commerce',
-    related: '/ecommerce',
+    related: '/scale/ecommerce',
     body: [
       { p: "If you add up the sales reported by every ad platform you use, there's a good chance the total is higher than what your store actually recorded. That isn't a bug. It's how platform attribution works." },
       { h2: 'Every platform grades its own homework' },
@@ -50,7 +50,7 @@ export const articles = [
     date: '2026-11-01',
     readingTime: '4 min read',
     category: 'Lead generation',
-    related: '/lead-generation',
+    related: '/scale/lead-generation',
     body: [
       { p: 'Cost per lead is easy to measure, easy to report and easy to improve. That is exactly the problem.' },
       { h2: 'Cheap leads are easy to buy' },

@@ -6,13 +6,21 @@ import { trackConversion, trackEvent } from '../../lib/analytics'
 import { uid } from '../../lib/storage'
 import { WhatsAppIcon } from '../ui/BrandIcons'
 
+function pathContent(a, path) {
+  return [a.utm_content, `path:${path}`].filter(Boolean).join('|')
+}
+
 /**
  * Embedded booking calendar (Calendly or Cal.com), configured with
  * VITE_SCHEDULER_PROVIDER and VITE_SCHEDULER_URL.
  *
  * Booking confirmation is read from the scheduler's own success event and
- * sent ONCE as `discovery_call_booked` (deduplicated by the booking's ID).
- * UTM values are passed into the scheduler so bookings keep their source.
+ * sent ONCE (deduplicated by the booking's ID):
+ *   digital_check_booked  when booked as a digital check (path go_digital)
+ *   call_booked           for every other call
+ * Both carry `path`. UTM values and the path are passed into the scheduler
+ * (path goes in utm_content as "path:<value>") so bookings keep their source.
+ * Mount with key={path} so the embed reloads if the path changes.
  */
 
 function loadScript(src) {
@@ -28,7 +36,7 @@ function loadScript(src) {
   })
 }
 
-function useCalendly(ref, url, onBooked, mountId) {
+function useCalendly(ref, url, onBooked, mountId, path) {
   useEffect(() => {
     if (!url || !ref.current) return
     const a = getAttribution()
@@ -39,7 +47,7 @@ function useCalendly(ref, url, onBooked, mountId) {
       window.Calendly.initInlineWidget({
         url,
         parentElement: ref.current,
-        utm: { utmSource: a.utm_source, utmMedium: a.utm_medium, utmCampaign: a.utm_campaign, utmContent: a.utm_content, utmTerm: a.utm_term },
+        utm: { utmSource: a.utm_source, utmMedium: a.utm_medium, utmCampaign: a.utm_campaign, utmContent: pathContent(a, path), utmTerm: a.utm_term },
       })
     })
     const onMessage = (e) => {
@@ -59,10 +67,10 @@ function useCalendly(ref, url, onBooked, mountId) {
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [url, ref, onBooked, mountId])
+  }, [url, ref, onBooked, mountId, path])
 }
 
-function useCal(ref, link, onBooked, mountId) {
+function useCal(ref, link, onBooked, mountId, path) {
   useEffect(() => {
     if (!link || !ref.current) return
     let origin = 'https://cal.com'
@@ -87,7 +95,7 @@ function useCal(ref, link, onBooked, mountId) {
     cal('inline', {
       elementOrSelector: `#${id}`,
       calLink,
-      config: { layout: 'month_view', utm_source: a.utm_source, utm_medium: a.utm_medium, utm_campaign: a.utm_campaign },
+      config: { layout: 'month_view', utm_source: a.utm_source, utm_medium: a.utm_medium, utm_campaign: a.utm_campaign, utm_content: pathContent(a, path) },
     })
     cal('ui', { hideEventTypeDetails: false, layout: 'month_view' })
     cal('on', { action: 'linkReady', callback: () => trackEvent('scheduler_view', { scheduler: 'cal' }) })
@@ -98,22 +106,27 @@ function useCal(ref, link, onBooked, mountId) {
     // Both event versions are handled; the shared booking ID prevents double counting.
     cal('on', { action: 'bookingSuccessfulV2', callback: handler })
     cal('on', { action: 'bookingSuccessful', callback: handler })
-  }, [link, ref, onBooked, mountId])
+  }, [link, ref, onBooked, mountId, path])
 }
 
-export default function SchedulerEmbed() {
+export default function SchedulerEmbed({ path = 'scale', type = 'call' }) {
   const ref = useRef(null)
   const [booked, setBooked] = useState(false)
   const mountId = useRef(uid()).current
   const { provider, url } = site.scheduler
 
+  // The booking handler is created once, so it reads the latest path/type from a ref.
+  const ctx = useRef({ path, type })
+  ctx.current = { path, type }
   const onBooked = useRef((id, scheduler) => {
-    trackConversion('discovery_call_booked', id, { scheduler })
+    const { path: p, type: t } = ctx.current
+    const event = t === 'digital_check' ? 'digital_check_booked' : 'call_booked'
+    trackConversion(event, id, { scheduler, path: p, booking_type: t })
     setBooked(true)
   }).current
 
-  useCalendly(ref, provider === 'calendly' ? url : '', onBooked, mountId)
-  useCal(ref, provider === 'cal' ? url : '', onBooked, mountId)
+  useCalendly(ref, provider === 'calendly' ? url : '', onBooked, mountId, path)
+  useCal(ref, provider === 'cal' ? url : '', onBooked, mountId, path)
 
   if (!url) {
     return (
@@ -133,7 +146,7 @@ export default function SchedulerEmbed() {
         </div>
         {import.meta.env.DEV && (
           <button type="button" onClick={() => onBooked('dev-test-booking', 'dev')} className="mt-6 font-mono text-[11px] text-ink-400 underline">
-            DEV: simulate a booking (fires discovery_call_booked once)
+            DEV: simulate a booking (fires the booking event once)
           </button>
         )}
         {booked && <p className="mt-2 text-sm text-signal-600">Simulated booking tracked. Check the console.</p>}

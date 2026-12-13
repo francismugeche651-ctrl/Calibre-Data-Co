@@ -2,15 +2,15 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Seo from '../components/ui/Seo'
 import { Container, Eyebrow } from '../components/ui/Layout'
-import { BookCallButton, MiniAuditButton } from '../components/ui/CtaButtons'
+import { BookCallButton } from '../components/ui/CtaButtons'
 import FinalCta from '../components/sections/FinalCta'
 import NotFound from './NotFound'
 import { getArticle } from '../content/insights'
 import { formatDate } from './Insights'
 
 const relatedLabels = {
-  '/ecommerce': 'See e-commerce measurement services',
-  '/lead-generation': 'See lead-generation measurement services',
+  '/scale/ecommerce': 'See the online store page',
+  '/scale/lead-generation': 'See the lead generation page',
   '/how-we-work': 'See how we work',
 }
 
@@ -44,7 +44,6 @@ export default function Article() {
             <p className="text-lg font-semibold text-ink-900">Want to know how your own numbers hold up?</p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <BookCallButton location={`article_${a.slug}`} />
-              <MiniAuditButton location={`article_${a.slug}`} />
             </div>
             {a.related && (
               <Link to={a.related} className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-signal-600 hover:text-signal-700">
@@ -54,7 +53,7 @@ export default function Article() {
           </aside>
         </Container>
       </article>
-      <FinalCta location="article_final" />
+      <FinalCta path="general" location="article_final" />
     </>
   )
 }

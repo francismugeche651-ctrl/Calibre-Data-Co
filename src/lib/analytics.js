@@ -4,14 +4,16 @@
  * Everything goes through window.dataLayer. Google Tag Manager (recommended)
  * reads these events and forwards them to GA4 and LinkedIn. See docs/TRACKING.md.
  *
- * dataLayer events this site sends:
- *   virtual_page_view      every page view (including the first)
- *   cta_click              any tracked button/link (cta_id, cta_location)
- *   form_start             first interaction with the mini-audit form
- *   mini_audit_submitted   KEY EVENT: mini-audit form successfully submitted
- *   scheduler_view         booking widget loaded
- *   scheduler_time_selected visitor picked a slot (Calendly only)
- *   discovery_call_booked  KEY EVENT: booking confirmed by the scheduler
+ * dataLayer events this site sends (every one carries `path`: start,
+ * go_digital, scale, or general on pages that belong to no path):
+ *   virtual_page_view       every page view (including the first)
+ *   cta_click               any tracked button/link (cta_id, cta_location)
+ *   form_start              first interaction with a form
+ *   start_kit_signup        KEY EVENT: Starter Kit form submitted      (path: start)
+ *   digital_check_booked    KEY EVENT: digital check booked            (path: go_digital)
+ *   mini_audit_requested    KEY EVENT: mini-audit form submitted       (path: scale)
+ *   call_booked             KEY EVENT: any other call booked           (path: start | go_digital | scale)
+ *   scheduler_view / scheduler_time_selected
  *   whatsapp_click / email_click
  *   consent_update
  *
@@ -23,19 +25,22 @@ import { site } from '../config/site'
 import { getAttribution } from './attribution'
 import { getConsent, onConsentChange } from './consent'
 import { readJSON, writeJSON } from './storage'
+import { getCurrentPath } from './path'
 
 const FIRED_KEY = 'cdc_conversions_fired'
 let lastPageKey = null
 const debug = import.meta.env.DEV
 
-function push(payload) {
+function push(raw) {
+  // Every event carries the visitor's path unless the caller set one explicitly.
+  const payload = { ...raw, path: raw.path || getCurrentPath() }
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push(payload)
   if (debug) console.info('[dataLayer]', payload)
   // Fallback mode only (no GTM): forward events straight to GA4.
   if (!site.tracking.gtmId && site.tracking.ga4Id && typeof window.gtag === 'function' && payload.event) {
     const { event, ...params } = payload
-    const map = { virtual_page_view: 'page_view', mini_audit_submitted: 'generate_lead' }
+    const map = { virtual_page_view: 'page_view' }
     window.gtag('event', map[event] || event, params)
   }
 }

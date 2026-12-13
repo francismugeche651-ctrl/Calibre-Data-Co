@@ -1,14 +1,23 @@
 export const about = {
   hero: {
     eyebrow: 'About',
-    title: 'Precision before scale.',
-    body: "Calibre Data Co exists because too many good businesses make budget decisions on numbers nobody has checked.",
+    title: 'Technology for people building businesses.',
+    body: 'Our vision: more entrepreneurs and sustainable, profitable businesses, with technology at the core. Our promise: start with clarity, grow on evidence, scale with technology.',
   },
-  // [PLACEHOLDER]: replace with your real story. Keep it short, specific and true.
+  who: {
+    title: 'Who we help',
+    items: [
+      { title: 'Aspiring entrepreneurs', body: 'You have an idea and want to test it and make your first sales without wasting money.' },
+      { title: 'Owners ready to go digital', body: 'You sell on WhatsApp, Instagram or from a shop and want to get online and see what works.' },
+      { title: 'Owners who want to scale', body: 'You already run ads and want to know which ones make money and where the next budget should go.' },
+    ],
+    market: 'We work with Kenyan and African businesses first, and welcome international clients, priced in USD.',
+  },
+  // [PLACEHOLDER]: replace with the founder's real story. Keep it short, specific and true.
   story: [
-    '[PLACEHOLDER: Your background. Where you have worked, what kind of businesses and ad accounts you have worked with, and the skills you bring (e.g. analytics, tracking, paid media, CRM).]',
-    '[PLACEHOLDER: The moment or pattern that made you start Calibre Data Co. For example, seeing businesses scale spend on platform-reported numbers that did not match their real revenue.]',
-    '[PLACEHOLDER: Who you want to help and why. For example, growing e-commerce and lead-generation businesses in Africa and beyond that deserve the same measurement discipline as large brands.]',
+    '[PLACEHOLDER: Founder background. Where you have worked, the kinds of businesses you have worked with, and the skills you bring.]',
+    '[PLACEHOLDER: The moment or pattern that made you start Calibre Data Co.]',
+    '[PLACEHOLDER: Who you want to help and why, in Kenya and across Africa.]',
   ],
   why: {
     title: 'Why measurement first',
@@ -29,12 +38,12 @@ export const about = {
   ],
   partners: {
     title: 'For referral partners',
-    body: "CRM consultants, web developers, agencies and freelancers: if your clients run paid ads but can't trust their numbers, we're happy to help them, and to keep you in the loop.",
+    body: "CRM consultants, web developers, agencies and freelancers: if your clients are starting out, going digital or running ads they cannot measure, we are happy to help them and keep you in the loop.",
     idealClient: [
-      'E-commerce brands or lead-generation businesses already spending on paid ads every month',
-      "Platform numbers that don't match the store, bank or CRM",
-      'An agency, freelancer or in-house team running the ads (we work with them, not against them)',
-      'Owners or managers who want decisions based on profit and customers',
+      'Entrepreneurs with an idea who want to test it before spending money',
+      'Owners selling on WhatsApp, Instagram or from a shop who want to get online',
+      'Businesses already spending on ads whose platform numbers do not match their sales',
+      'Owners and managers who want decisions based on profit and customers',
     ],
   },
 }

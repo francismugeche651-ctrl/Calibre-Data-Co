@@ -1,53 +1,70 @@
 /**
  * SHARED COPY used on several pages.
- * Edit text here; layout lives in src/components. Icon names map to
- * src/components/ui/icons.js.
+ * Edit text here; layout lives in src/components.
  */
 
-export const ctas = {
-  primary: { label: 'Book a discovery call', short: 'Book a call', to: '/book-a-call' },
-  secondary: { label: 'Get a free mini-audit', to: '/free-mini-audit' },
+// One call to action per path. The key is the path value sent to analytics.
+export const pathCtas = {
+  start: { label: 'Get the free Starter Kit', to: '/start#starter-kit', trackId: 'starter_kit' },
+  go_digital: { label: 'Get a free digital check', to: '/book?path=go_digital&type=digital_check', trackId: 'digital_check' },
+  scale: { label: 'Get a free mini-audit', to: '/free-mini-audit', trackId: 'mini_audit' },
+  // Pages that belong to no single path (home, about, insights…) end with a call.
+  general: { label: 'Book a call', to: '/book', trackId: 'book_call' },
 }
 
-export const pillars = [
+export const ctas = {
+  primary: { label: 'Book a call', short: 'Book a call', to: '/book' },
+}
+
+export const paths = [
   {
-    icon: 'crosshair',
-    title: "Measure what's real",
-    body: 'Tracking and data you can trust, checked against your actual store orders or CRM records, not just what the ad platforms report.',
+    key: 'start',
+    name: 'Start',
+    to: '/start',
+    audience: 'I’m starting out',
+    card: 'Starting a business? Learn to test your idea and track your first sales with simple tools.',
+    button: 'Get the free Starter Kit',
+    icon: 'sprout',
   },
   {
-    icon: 'scale',
-    title: 'Spend where it pays',
-    body: 'Budget decisions based on profit, cost per customer and real business outcomes, not platform ROAS or cost per lead.',
+    key: 'go_digital',
+    name: 'Go Digital',
+    to: '/go-digital',
+    audience: 'I’m going digital',
+    card: 'Selling on WhatsApp, Instagram or from a shop? Get online and find out what works.',
+    button: 'Get a free digital check',
+    icon: 'smartphone',
   },
   {
-    icon: 'cpu',
-    title: 'Scale with intelligence',
-    body: 'Clean, reliable data that automated bidding, forecasting and reporting can actually use, so your systems learn from real customers.',
+    key: 'scale',
+    name: 'Scale',
+    to: '/scale',
+    audience: 'I want to scale',
+    card: 'Already running ads? Find out which ones make money and where your next budget should go.',
+    button: 'Get a free mini-audit',
+    icon: 'trending-up',
   },
 ]
 
+// Check → Foundation → Scale
 export const processSteps = [
   {
-    key: 'audit',
+    key: 'check',
     step: '01',
-    title: 'Audit',
-    oneLine: "Find what's broken in your tracking and what it's costing you.",
-    timeline: 'Typically 2 weeks',
+    title: 'Check',
+    oneLine: 'Look at what you have today and find what is missing, broken or costing you money.',
   },
   {
-    key: 'setup',
+    key: 'foundation',
     step: '02',
-    title: 'Setup',
-    oneLine: 'Fix the tracking and connect your ads to real revenue.',
-    timeline: 'Typically 3–6 weeks',
+    title: 'Foundation',
+    oneLine: 'Set up the tools, tracking and numbers your business needs at its stage.',
   },
   {
-    key: 'oversight',
+    key: 'scale',
     step: '03',
-    title: 'Oversight',
-    oneLine: 'Use clean data every month to decide where the next budget goes.',
-    timeline: 'Monthly, ongoing',
+    title: 'Scale',
+    oneLine: 'Grow on evidence: put money and effort where the numbers show it pays.',
   },
 ]
 
@@ -55,5 +72,3 @@ export const agencyNote = {
   title: 'We work alongside your agency, not instead of it.',
   body: "Already have an agency or freelancer running your ads? Good. We don't buy media or take over your accounts. We make sure the numbers they optimise against are real, and give you an independent view of what's working. Most agencies welcome it, because better data makes their work look as good as it actually is.",
 }
-
-export const pricingNote = 'Audits from USD 1,250. Setup and retainer pricing depends on your stack and is agreed after a discovery call.'

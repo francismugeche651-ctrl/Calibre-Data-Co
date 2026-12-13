@@ -1,10 +1,21 @@
 import Button from './Button'
-import { ctas } from '../../content/shared'
+import { ctas, pathCtas } from '../../content/shared'
 
-// The two standard calls to action, used consistently across the site.
-export function BookCallButton({ location, variant = 'primary', size = 'md', label, className = '' }) {
+// The one call to action for a path: Starter Kit, digital check, mini-audit, or "Book a call".
+export function PathCtaButton({ path = 'general', location, variant = 'primary', size = 'md', label, className = '' }) {
+  const c = pathCtas[path] || pathCtas.general
   return (
-    <Button to={ctas.primary.to} variant={variant} size={size} arrow trackId="book_call" trackLocation={location} className={className}>
+    <Button to={c.to} variant={variant} size={size} arrow trackId={c.trackId} trackLocation={location} data-path={path} className={className}>
+      {label || c.label}
+    </Button>
+  )
+}
+
+// "Book a call". Pass `path` to carry the visitor's path into the booking page.
+export function BookCallButton({ location, path, variant = 'primary', size = 'md', label, className = '' }) {
+  const to = path ? `${ctas.primary.to}?path=${path}` : ctas.primary.to
+  return (
+    <Button to={to} variant={variant} size={size} arrow trackId="book_call" trackLocation={location} className={className}>
       {label || ctas.primary.label}
     </Button>
   )
@@ -12,17 +23,8 @@ export function BookCallButton({ location, variant = 'primary', size = 'md', lab
 
 export function MiniAuditButton({ location, variant = 'outline', size = 'md', label, className = '' }) {
   return (
-    <Button to={ctas.secondary.to} variant={variant} size={size} trackId="mini_audit" trackLocation={location} className={className}>
-      {label || ctas.secondary.label}
+    <Button to={pathCtas.scale.to} variant={variant} size={size} trackId="mini_audit" trackLocation={location} className={className}>
+      {label || pathCtas.scale.label}
     </Button>
-  )
-}
-
-export function CtaPair({ location, dark = false, className = '' }) {
-  return (
-    <div className={`flex flex-col gap-3 sm:flex-row ${className}`}>
-      <BookCallButton location={location} size="lg" />
-      <MiniAuditButton location={location} size="lg" variant={dark ? 'outline-light' : 'outline'} />
-    </div>
   )
 }

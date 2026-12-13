@@ -2,6 +2,7 @@
 import {
   Store, Users, ShoppingBag, Crosshair, Scale, Cpu, Briefcase, GraduationCap, Building2,
   Search, Wrench, Gauge, Target, Database, Handshake, Filter, Layers, Eye,
+  Sprout, Smartphone, TrendingUp,
 } from 'lucide-react'
 
 export const icons = {
@@ -23,6 +24,9 @@ export const icons = {
   filter: Filter,
   layers: Layers,
   eye: Eye,
+  sprout: Sprout,
+  smartphone: Smartphone,
+  'trending-up': TrendingUp,
 }
 
 export function Icon({ name, ...props }) {

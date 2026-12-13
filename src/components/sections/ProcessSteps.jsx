@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Clock } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { processSteps } from '../../content/shared'
 import Reveal from '../ui/Reveal'
 
@@ -17,9 +17,6 @@ export default function ProcessSteps({ showLink = true }) {
             <div className="pt-1 md:pt-5">
               <h3 className="text-xl font-semibold text-ink-900">{s.title}</h3>
               <p className="mt-1.5 leading-relaxed text-ink-600">{s.oneLine}</p>
-              <p className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-ink-400">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" /> {s.timeline}
-              </p>
             </div>
           </Reveal>
         ))}
@@ -27,7 +24,7 @@ export default function ProcessSteps({ showLink = true }) {
       {showLink && (
         <div className="mt-10 md:text-center">
           <Link to="/how-we-work" className="inline-flex items-center gap-1.5 font-medium text-signal-600 hover:text-signal-700">
-            See how we work in detail <ArrowRight className="h-4 w-4" />
+            See how we work <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       )}

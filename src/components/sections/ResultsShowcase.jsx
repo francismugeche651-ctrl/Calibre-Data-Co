@@ -1,12 +1,14 @@
 import { ArrowRight, FlaskConical } from 'lucide-react'
 import { results } from '../../content/results'
-import { MiniAuditButton } from '../ui/CtaButtons'
+import { Link } from 'react-router-dom'
+
+const segmentLabels = { start: 'Start', go_digital: 'Go Digital', ecommerce: 'Scale: online store', leadgen: 'Scale: lead generation' }
 
 function ResultCard({ r }) {
   return (
     <article className="overflow-hidden rounded-2xl border border-line bg-white">
       <div className="p-6 sm:p-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal-600">{r.segment === 'leadgen' ? 'Lead generation' : 'E-commerce'}</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal-600">{segmentLabels[r.segment] || 'Case study'}</p>
         <h3 className="mt-2 text-xl font-semibold text-ink-900">{r.clientType}</h3>
         <dl className="mt-5 space-y-4 text-[15px]">
           <div><dt className="font-medium text-ink-900">Problem</dt><dd className="mt-1 text-ink-600">{r.problem}</dd></div>
@@ -52,16 +54,20 @@ export default function ResultsShowcase({ segment, limit, location = 'results' }
           <FlaskConical className="h-6 w-6" aria-hidden="true" />
         </span>
         <div className="flex-1">
-          <h3 className="text-xl font-semibold text-ink-900">Our first case studies are in progress.</h3>
+          <h3 className="text-xl font-semibold text-ink-900">Pilot results coming soon.</h3>
           <p className="mt-2 max-w-2xl leading-relaxed text-ink-600">
-            We&rsquo;re currently working with pilot clients. We will publish results here once they&rsquo;re complete and approved. We won&rsquo;t show numbers we can&rsquo;t stand behind. In the meantime, the fastest way to see how we think is a free mini-audit of your own setup.
+            We are running pilots now. We will publish results here once they are complete and the client has approved them. We won&rsquo;t show numbers we can&rsquo;t stand behind. Until then, the fastest way to see how we think is one of our free starting points.
           </p>
           <div className="mt-5 grid gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-400 sm:grid-cols-4">
             {['Client type', 'Problem', 'What we did', 'Before → after'].map((s) => (
               <span key={s} className="flex items-center gap-1.5 rounded-md border border-line px-2.5 py-2"><ArrowRight className="h-3 w-3" />{s}</span>
             ))}
           </div>
-          <MiniAuditButton location={location} variant="dark" className="mt-6" />
+          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-medium text-signal-600">
+            <Link to="/start#starter-kit" className="hover:text-signal-700">Free Starter Kit</Link>
+            <Link to="/book?path=go_digital&type=digital_check" className="hover:text-signal-700">Free digital check</Link>
+            <Link to="/free-mini-audit" className="hover:text-signal-700">Free mini-audit</Link>
+          </p>
         </div>
       </div>
     </div>

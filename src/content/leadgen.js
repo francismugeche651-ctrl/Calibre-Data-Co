@@ -1,6 +1,6 @@
 export const leadgen = {
   hero: {
-    eyebrow: 'Lead generation · Services, education and B2B',
+    eyebrow: 'Scale · Lead generation',
     title: 'Stop paying for leads that never buy.',
     body: 'We connect your ads to your CRM so you can see which campaigns produce customers, not just form fills, and what each customer really costs.',
   },
@@ -42,13 +42,13 @@ export const leadgen = {
   },
   offers: {
     eyebrow: 'Services',
-    title: 'Three ways we work with lead-generation businesses',
+    title: 'How we work with lead-generation businesses',
     items: [
       {
         id: 'lead_audit',
-        step: '01',
-        name: 'Lead-to-Revenue Audit',
-        price: 'From USD 1,250',
+        step: 'Check',
+        name: 'Profit Audit',
+        priceId: 'profitAudit',
         timeline: 'Typically 2 weeks',
         summary: 'Trace your leads from ad click to closed deal, and find where the trail goes cold.',
         problem:
@@ -66,9 +66,9 @@ export const leadgen = {
       },
       {
         id: 'lead_setup',
-        step: '02',
-        name: 'Closed-Loop Measurement Setup',
-        price: 'Quoted after audit',
+        step: 'Foundation',
+        name: 'Tracking and Data Setup',
+        priceId: 'trackingSetup',
         timeline: 'Typically 3–6 weeks',
         summary: 'Connect ads, website and CRM so every customer can be traced to the campaign that found them.',
         problem:
@@ -85,11 +85,29 @@ export const leadgen = {
         idealFor: 'Teams with a CRM (HubSpot, Zoho, Pipedrive, Salesforce or similar) who want marketing judged on revenue.',
       },
       {
+        id: 'lead_sprint',
+        step: 'Scale',
+        name: 'Scale Sprint',
+        priceId: 'scaleSprint',
+        timeline: 'A short, focused sprint',
+        summary: 'Act on what the audit found: move budget to the channels that produce customers.',
+        problem:
+          "Knowing which channels produce customers is only useful if budget follows, and the next tests are planned.",
+        deliverables: [
+          'Budget changes by channel and campaign, based on cost per customer rather than cost per lead',
+          'A short list of tests, each with what we expect and how we will read it',
+          'Weekly check-ins while the sprint runs',
+          'A readout of what changed and what to do next',
+        ],
+        value: 'Your next budget follows the channels that bring in customers.',
+        idealFor: 'Businesses with a connected CRM (after a Tracking and Data Setup) that are ready to change how they spend.',
+      },
+      {
         id: 'lead_retainer',
-        step: '03',
-        name: 'Pipeline Growth Oversight Retainer',
-        price: 'Monthly, agreed on a call',
-        timeline: 'Ongoing',
+        step: 'Scale',
+        name: 'Oversight Retainer',
+        priceId: 'oversightRetainer',
+        timeline: 'Monthly, minimum 3 months',
         summary: 'Monthly, measurement-first oversight of the full journey from ad to revenue.',
         problem:
           "Lead quality shifts as campaigns, offers and sales teams change. Without regular review, spend drifts back toward cheap, low-quality volume.",
@@ -133,7 +151,7 @@ export const leadgen = {
     },
     {
       q: 'What does it cost?',
-      a: 'Audits start from USD 1,250. Setup and retainer pricing depends on your CRM, channels and spend, and is agreed after a discovery call.',
+      a: 'Every price is listed above in KES and USD. They are proposed prices, and we confirm the final price with you before any work starts.',
     },
   ],
 }

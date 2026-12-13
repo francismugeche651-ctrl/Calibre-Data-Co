@@ -1,37 +1,43 @@
-// Main navigation (order as in the website plan). "Book a call" is always shown as a button.
+// Main navigation. "Book a call" is always shown as a button in the header.
 export const mainNav = [
-  { label: 'E-commerce', to: '/ecommerce' },
-  { label: 'Lead gen', to: '/lead-generation' },
+  { label: 'Start', to: '/start' },
+  { label: 'Go Digital', to: '/go-digital' },
+  { label: 'Scale', to: '/scale' },
   { label: 'How we work', to: '/how-we-work' },
   { label: 'Results', to: '/results' },
+  { label: 'Free tools', to: '/free-tools' },
   { label: 'About', to: '/about' },
   { label: 'Insights', to: '/insights' },
 ]
 
 export const footerNav = [
   {
-    title: 'Services',
+    title: 'Choose your path',
     links: [
-      { label: 'E-commerce measurement', to: '/ecommerce' },
-      { label: 'Lead-generation measurement', to: '/lead-generation' },
-      { label: 'How we work', to: '/how-we-work' },
-      { label: 'Working with agencies', to: '/how-we-work#agencies' },
+      { label: 'Start', to: '/start' },
+      { label: 'Go Digital', to: '/go-digital' },
+      { label: 'Scale', to: '/scale' },
+      { label: 'Online stores', to: '/scale/ecommerce' },
+      { label: 'Lead generation', to: '/scale/lead-generation' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { label: 'About', to: '/about' },
+      { label: 'How we work', to: '/how-we-work' },
       { label: 'Results', to: '/results' },
+      { label: 'Free tools', to: '/free-tools' },
+      { label: 'About', to: '/about' },
       { label: 'Insights', to: '/insights' },
-      { label: 'Referral partners', to: '/about#partners' },
     ],
   },
   {
     title: 'Get started',
     links: [
-      { label: 'Book a discovery call', to: '/book-a-call' },
+      { label: 'Book a call', to: '/book' },
+      { label: 'Free Starter Kit', to: '/start#starter-kit' },
       { label: 'Free mini-audit', to: '/free-mini-audit' },
+      { label: 'Contact', to: '/contact' },
     ],
   },
 ]

@@ -1,0 +1,162 @@
+{
+  "status": "proposed",
+  "statusNote": "All prices are proposals pending validation. Change them here and every page updates.",
+  "kesPerUsd": 125,
+  "rateNote": "Rate taken from the Start Workshop (KES 2,500 = USD 20). KES values the brief gave explicitly are kept as given (Start Workshop, Starter Setup). Every other KES value is USD x 125 and should be reviewed before launch.",
+  "creditRule": {
+    "from": "profitAudit",
+    "to": "trackingSetup",
+    "percent": 100,
+    "withinDays": 30,
+    "text": "100% of the Profit Audit fee is credited against the Tracking and Data Setup if you sign within 30 days."
+  },
+  "offers": {
+    "startWorkshop": {
+      "name": "Start Workshop",
+      "path": "start",
+      "tiers": [
+        {
+          "label": null,
+          "usd": [
+            20
+          ],
+          "kes": [
+            2500
+          ]
+        }
+      ]
+    },
+    "starterSetup": {
+      "name": "Starter Setup",
+      "path": "start",
+      "tiers": [
+        {
+          "label": null,
+          "usd": [
+            120,
+            160
+          ],
+          "kes": [
+            12000,
+            20000
+          ]
+        }
+      ]
+    },
+    "digitalFoundations": {
+      "name": "Digital Foundations Package",
+      "path": "go_digital",
+      "tiers": [
+        {
+          "label": null,
+          "usd": [
+            600,
+            900
+          ],
+          "kes": [
+            75000,
+            112500
+          ]
+        }
+      ]
+    },
+    "profitAudit": {
+      "name": "Profit Audit",
+      "path": "scale",
+      "tiers": [
+        {
+          "label": "Any store running paid ads",
+          "usd": [
+            400
+          ],
+          "kes": [
+            50000
+          ]
+        },
+        {
+          "label": "Above USD 25,000 monthly ad spend",
+          "usd": [
+            900
+          ],
+          "kes": [
+            112500
+          ]
+        }
+      ]
+    },
+    "trackingSetup": {
+      "name": "Tracking and Data Setup",
+      "path": "scale",
+      "tiers": [
+        {
+          "label": "Starter",
+          "usd": [
+            1200
+          ],
+          "kes": [
+            150000
+          ]
+        },
+        {
+          "label": "Growth",
+          "usd": [
+            2500
+          ],
+          "kes": [
+            312500
+          ]
+        }
+      ]
+    },
+    "scaleSprint": {
+      "name": "Scale Sprint",
+      "path": "scale",
+      "tiers": [
+        {
+          "label": "One ad account",
+          "usd": [
+            1800
+          ],
+          "kes": [
+            225000
+          ]
+        },
+        {
+          "label": "Multiple ad accounts",
+          "usd": [
+            3000
+          ],
+          "kes": [
+            375000
+          ]
+        }
+      ]
+    },
+    "oversightRetainer": {
+      "name": "Oversight Retainer",
+      "path": "scale",
+      "unit": "month",
+      "minMonths": 3,
+      "tiers": [
+        {
+          "label": "Core",
+          "usd": [
+            500
+          ],
+          "kes": [
+            62500
+          ]
+        },
+        {
+          "label": "Growth",
+          "usd": [
+            1000
+          ],
+          "kes": [
+            125000
+          ]
+        }
+      ]
+    }
+  }
+}
